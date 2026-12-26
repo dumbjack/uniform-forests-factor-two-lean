@@ -10,6 +10,8 @@ $$\mathrm{numForests}(G, \{e, f\}) \cdot \mathrm{numForests}(G, \emptyset) \le 2
 
 where $\mathrm{numForests}(G, X)$ counts the acyclic subgraphs $F \le G$ whose edge set contains $X$.
 
+The factor 2 is part of the conclusion. The stronger factor-1 question for arbitrary forests is outside this proof.
+
 ## Proof Overview
 
 The proof follows Petter Brändén and June Huh (2020), *Lorentzian polynomials*, Ann. of Math. 192, Propositions 4.21 and 4.25, in a self-contained elementary form inside `Solution.lean` (2,857 lines, 0 `sorry`, 0 warnings):
@@ -34,7 +36,9 @@ The proof follows Petter Brändén and June Huh (2020), *Lorentzian polynomials*
 - R. Pemantle, *Towards a theory of negative dependence*, J. Math. Phys. 41 (2000), 1371–1390. [arXiv:math/0404095](https://arxiv.org/abs/math/0404095)
 - Google DeepMind, [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`FormalConjectures/Other/UniformForests.lean`).
 
-## Author & License
+## Contributions and license
 
-- **Author**: 洪浩淼 (Hong Haomiao)
+- **Project lead**: 洪浩淼 (Hong Haomiao)
 - **License**: Apache-2.0 (see `LICENSE`)
+
+Hong Haomiao directed the project and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Codex reviewed the metadata, recompiled the Lean files and checked the target signatures and axioms. The intentional placeholders in `Challenge.lean` specify the comparison targets.
