@@ -1,0 +1,73 @@
+version: "v0.4"
+
+project:
+  name: "Factor-Two Negative Correlation for Uniform Forests in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the factor-two negative
+    correlation inequality for uniform forests of any finite simple graph G
+    (UniformForests.uniform_forests_negative_association.variants.factor_two):
+    numForests G {e, f} * numForests G ∅ ≤ 2 * (numForests G {e} * numForests G {f})
+    for any distinct edges e, f of G. Proves the Lorentzian Hessian induction
+    for the homogenized independent-set generating polynomial of an arbitrary
+    finite matroid following Petter Brändén and June Huh (2020, Propositions
+    4.21 and 4.25), instantiated on the graphic matroid of G. Matches
+    FormalConjectures/Other/UniformForests.lean in google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C05", "60C05"]
+
+sources:
+  - title: "Lorentzian polynomials"
+    authors:
+      - "Petter Brändén"
+      - "June Huh"
+    location: "https://arxiv.org/abs/1902.03719"
+    type: "paper"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Ann. of Math. 192 (2020), pp. 821–891; Propositions 4.21 and 4.25 establish the Lorentzian property of the homogenized independent-set generating polynomial of any matroid and deduce the factor-two negative correlation bound for uniform forests."
+  - title: "Negative association in uniform forests and connected graphs"
+    authors:
+      - "Geoffrey R. Grimmett"
+      - "Stephan N. Winkler"
+    location: "https://arxiv.org/abs/math/0302185"
+    type: "paper"
+    relationship: cites
+    author_endorsement: not-contacted
+    note: "Random Structures Algorithms 24 (2004), pp. 444–460; conjectures negative association for uniform forests."
+  - title: "Towards a theory of negative dependence"
+    authors:
+      - "Robin Pemantle"
+    location: "https://arxiv.org/abs/math/0404095"
+    type: "paper"
+    relationship: cites
+    author_endorsement: not-contacted
+    note: "J. Math. Phys. 41 (2000), pp. 1371–1390; poses the negative correlation conjecture for uniform forests."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/Other/UniformForests.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/UniformForests.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors UniformForests.numForests and UniformForests.uniform_forests_negative_association.variants.factor_two verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/UniformForests.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and definition. The proof is external to Formal Conjectures."
+
+status:
+  sorry_count: 0
+  axioms_verified: true
+  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+build:
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  command: "lake build"
+
+automation:
+  assisted: true
+  tools: ["Gemini"]
